@@ -1,0 +1,32 @@
+# ─── Credentials & Configuration (contains all strategy parameters + API keys) ───
+mhf_system/config.py
+get_history.py
+
+# ─── Trained Model & Data Artifacts ───
+*.pkl
+*.parquet
+*.ndjson
+
+# ─── Journals (live trading logs) ───
+mhf_system/journals/
+
+# ─── Hyperparameter Search Results ───
+mhf_system/search_runs/
+
+# ─── Python Cache ───
+__pycache__/
+*.pyc
+*.pyo
+
+# ─── Runtime Logs ───
+*.log
+
+# ─── OS / Editor ───
+.DS_Store
+.env
+*.swp
+*.swo
+*~
+
+# ─── Generated Docs ───
+README.pdf
