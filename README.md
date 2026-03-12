@@ -332,7 +332,7 @@ Labels are computed via Numba JIT kernels that scan forward from each decision e
 ### Environment setup
 
 ```bash
-cd "/Users/leoliu/Documents/realtime/final_project"
+cd "/Users/leoliu/Documents/realtime/final_project/strategy"
 source ~/baseChain/defi/bin/activate
 ```
 
