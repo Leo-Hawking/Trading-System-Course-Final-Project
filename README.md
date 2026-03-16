@@ -1,24 +1,44 @@
 > **⚠️ IMPORTANT DISCLAIMER — ACADEMIC PROJECT, NOT PRODUCTION SOFTWARE**
 >
-> This system was built as a **course final project** (graduate-level market microstructure / algorithmic trading).
-> It is **not** a production-ready, live-deployable trading system and should not be treated as one.
+> This repository was developed as a **graduate-level course final project** in market microstructure / algorithmic trading. It is **not** a production-ready live trading system and should not be evaluated as one.
 >
-> **What this project demonstrates:**
-> - End-to-end system design: real-time data ingestion → feature engineering → ML scoring → order execution → risk management
-> - A functioning Alpaca paper-trading pipeline with FIX 4.2 order routing and WebSocket streaming
-> - Numba-accelerated offline backtesting with Optuna hyperparameter search
-> - Disciplined software engineering: event-driven architecture, separation of concerns, reproducible research workflow
+> ### What this project is intended to demonstrate
 >
-> **Structural limitations by design:**
-> - **Backtest fidelity.** The backtest simulates order matching in the same way Alpaca paper trading does: *touch-price execution with infinite liquidity* — market orders incur no commission, and limit orders do not queue. This is standard for paper-trading validation but drastically overstates real-world fill quality. A production system would require a realistic exchange simulator with queue position modeling, partial fills, and latency-dependent adverse selection.
-> - **Data constraints.** All market data comes from the Alpaca IEX feed (Level-1 BBO + prints). IEX represents a small fraction of consolidated volume, introducing stale quotes, wider effective spreads, and sampling bias. The factors built on this data lack the resolution needed for genuine high-frequency edge — achieving stable alpha would require full Level-2 / direct-feed data and co-located infrastructure.
-> - **Latency.** End-to-end software latency is high (FIX 4.2 order routing over public internet, with REST fallback). At this latency tier, any microstructure signal with a half-life under a few hundred milliseconds is already decayed by the time execution occurs. This system acknowledges and works within that constraint rather than pretending it does not exist.
-> - **Risk controls.** Kill-switches (daily loss limit, rate limits, consecutive-loss halt) are implemented but have not been stress-tested against exchange-grade failure scenarios (network partitions, partial fills, exchange halts).
+> - **End-to-end system design:** real-time data ingestion → feature engineering → ML scoring → order execution → risk management
+> - **A working Alpaca paper-trading pipeline:** FIX 4.2 order routing with WebSocket-based market data and execution handling
+> - **Research infrastructure:** Numba-accelerated offline backtesting and Optuna-based hyperparameter search
+> - **Engineering discipline:** event-driven architecture, clear separation of concerns, and a reproducible research workflow
 >
-> **In short:** this project is a faithful prototype of how one *would* build such a system, demonstrating architecture, methodology, and engineering discipline. Converting it to a live-trading system would require re-modeling execution (realistic fill simulation), upgrading data infrastructure (Level-2 / direct feeds, co-location), and hardening every component for production fault tolerance. The current factor set, given IEX-level data and internet-level latency, does not produce sufficient edge for stable profitability — this is an expected consequence of the constraints, not a flaw in methodology.
+> ### Structural limitations
 >
-> `config.py` (which contains all tunable parameters and API credentials) is excluded from this repository via `.gitignore`. A redacted `config.example.py` is provided to show the parameter structure.
-
+> - **Execution / backtest fidelity.**  
+>   The backtest is intentionally aligned with the Alpaca paper-trading environment: touch-price execution with effectively infinite liquidity. Market orders incur no commission, and passive orders do not model queue position. This is acceptable for paper-trading validation, but it materially overstates real-world fill quality. A production-grade implementation would require exchange-level execution simulation, including queue dynamics, partial fills, and latency-dependent adverse selection.
+>
+> - **Market data constraints.**  
+>   All data in this project comes from the Alpaca IEX feed (**Level-1 BBO + prints**). Because IEX represents only a small share of consolidated market volume, this introduces stale quotes, less reliable liquidity signals, and sampling bias. As a result, the factor set does not have the data resolution needed for genuine high-frequency edge. A realistic production setting would require richer market data, such as consolidated direct feeds and at least Level-2 depth.
+>
+> - **Latency constraints.**  
+>   End-to-end latency is high relative to true microstructure trading: FIX 4.2 routing runs over the public internet, with REST fallback when needed. At this latency tier, any signal with a sub-second half-life is already materially decayed by the time execution occurs. This project explicitly acknowledges that constraint rather than ignoring it.
+>
+> - **Risk controls.**  
+>   The system includes practical guardrails such as daily loss limits, rate limits, and consecutive-loss halts. However, these controls have not been stress-tested against production-grade failure scenarios such as network partitions, partial-fill pathologies, or exchange halts.
+>
+> ### How to interpret this repository
+>
+> This project should be read as a **disciplined prototype** for architecture, research workflow, and execution-aware system design under retail-grade data and infrastructure constraints.
+>
+> It is **not** evidence of production-ready high-frequency profitability. Converting it into a live-deployable strategy would require:
+>
+> - realistic fill and queue-position modeling,
+> - more complete market data infrastructure (e.g. Level-2 / direct feeds),
+> - lower-latency execution infrastructure, and
+> - substantial production hardening across all components.
+>
+> Under the current IEX-level data and internet-latency assumptions, the factor set is not expected to deliver stable live-trading edge. That is an expected consequence of the environment, not a misunderstanding of market microstructure.
+>
+> ### Configuration
+>
+> `config.py`, which contains tunable parameters and API credentials, is excluded from this repository via `.gitignore`. A redacted `config.example.py` is included to illustrate the expected configuration structure.
 ---
 
 # MHF Algorithmic Trading System
